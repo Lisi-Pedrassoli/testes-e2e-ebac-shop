@@ -1,0 +1,19 @@
+[1mdiff --git a/Jenkinsfile b/Jenkinsfile[m
+[1mindex 324e213..0397b93 100644[m
+[1m--- a/Jenkinsfile[m
+[1m+++ b/Jenkinsfile[m
+[36m@@ -9,12 +9,12 @@[m [mpipeline {[m
+         }[m
+         stage('Test') {[m
+             steps {[m
+[31m-                sh 'NO_COLOR=1 npm run cy:run'[m
+[32m+[m[32m                sh 'npm run cy:run'[m
+             }[m
+         }[m
+         stage('Deploy') {[m
+             steps {[m
+[31m-                publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, keepAll: false, reportDir: 'mochawesome-report', reportFiles: 'mochawesome.html', reportName: 'EBAC Report', reportTitles: ''])[m
+[32m+[m[32m                publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, icon: '', keepAll: false, reportDir: 'mochawesome-report', reportFiles: 'mochawesome.html', reportName: 'EBAC Report', reportTitles: '', useWrapperFileDirectly: true])[m
+             }[m
+         }[m
+     }[m
